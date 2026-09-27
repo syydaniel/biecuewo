@@ -1,0 +1,98 @@
+<meta charset="utf-8">
+<title>promo</title>
+<style>
+  @font-face { font-family: 'ZK'; src: url('zcool.ttf') format('truetype'); }
+  html, body { margin: 0; background: #17161F; }
+  canvas { display: block; width: 540px; height: 960px; }
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// "How it was made" card for the Douyin cut: a terminal types the prompt, a phone frame waits for the gameplay inset.
+// Recorded frame by frame through rec_server.py: promo.html?tag=promo&frames=390
+(async () => {
+  const Q = new URLSearchParams(location.search);
+  const cv = document.getElementById('c'), c = cv.getContext('2d');
+  const W = 1080, H = 1920, TAU = Math.PI * 2;
+  const FD = `'ZK','PingFang SC',sans-serif`, MONO = `'Menlo','PingFang SC',monospace`;
+  const ink = '#17161F', yellow = '#FFD23F', green = '#22C872', grey = '#8A86A0';
+  const PHONE = { x: 352, y: 1196, w: 376, h: 668 };   // screen rect; the gameplay is laid in here afterwards
+  const LINES = [
+    '> 帮我做一个手机能玩的网页小游戏，',
+    '  叫《别Cue我》：国庆躺平保卫战。',
+    '  老板、亲戚、家族群的消息飞向床上的你，',
+    '  手指划掉 = 已读不回。',
+    '  外卖和工资不能划，60秒语音要划三刀，',
+    '  攒满能开飞行模式一键清屏。',
+    '  风格：表情包贴纸，越抽象越好。',
+  ];
+  await document.fonts.load(`40px ZK`, '怎么做的工具一个文件手机直接玩');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const back = t => { t = clamp(t, 0, 1); const s = 1.9; return 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2); };
+  function rr(x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function txt(s, x, y, px, fill, o = {}) {
+    c.font = (o.font || `${px}px ${FD}`); c.textAlign = o.align || 'center'; c.textBaseline = 'middle';
+    if (o.stroke) { c.lineJoin = 'round'; c.lineWidth = o.lw || px * 0.2; c.strokeStyle = o.stroke; c.strokeText(s, x, y); }
+    c.fillStyle = fill; c.fillText(s, x, y);
+  }
+  const total = LINES.join('').length;
+  function draw(t) {
+    c.fillStyle = ink; c.fillRect(0, 0, W, H);
+    c.strokeStyle = 'rgba(255,255,255,0.045)'; c.lineWidth = 2;
+    for (let x = 0; x < W; x += 60) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+    for (let y = 0; y < H; y += 60) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    // title
+    const ts = back(t / 0.3);
+    c.save(); c.translate(W / 2, 170); c.scale(ts, ts); c.rotate(-0.03);
+    txt('怎么做的？', 0, 0, 120, yellow, { stroke: '#000', lw: 18 }); c.restore();
+    if (t > 0.2) txt('工具：AI 编程助手', W / 2, 272, 46, '#fff');
+    // terminal
+    const tx = 60, ty = 330, tw = 960, th = 700;
+    c.save(); c.translate(0, 10); rr(tx, ty, tw, th, 28); c.fillStyle = '#000'; c.fill(); c.restore();
+    rr(tx, ty, tw, th, 28); c.fillStyle = '#23222E'; c.fill(); c.lineWidth = 5; c.strokeStyle = '#46445A'; c.stroke();
+    ['#FF5F57', '#FEBC2E', '#28C840'].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(tx + 44 + i * 36, ty + 40, 11, 0, TAU); c.fill(); });
+    txt('~/别Cue我', tx + tw / 2, ty + 41, 28, grey, { font: `28px ${MONO}` });
+    c.fillStyle = '#34324A'; c.fillRect(tx, ty + 78, tw, 3);
+    const typed = Math.floor(clamp((t - 0.35) / 2.9, 0, 1) * total);
+    let left = typed, y = ty + 130;
+    for (const L of LINES) {
+      const s = L.slice(0, Math.max(0, left)); left -= L.length;
+      txt(s, tx + 40, y, 36, s.startsWith('>') ? '#fff' : '#E7E4F7', { align: 'left', font: `36px ${MONO}` });
+      if (left < 0 && left > -L.length - 1 && Math.floor(t * 4) % 2 === 0) { c.font = `36px ${MONO}`; const w = c.measureText(s).width; c.fillStyle = yellow; c.fillRect(tx + 40 + w + 4, y - 20, 18, 40); }
+      y += 64;
+      if (left < 0) break;
+    }
+    if (t > 3.35) {
+      const spin = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏'[Math.floor(t * 12) % 10];
+      if (t < 4.2) txt(`${spin} 正在写 index.html …`, tx + 40, ty + th - 110, 36, yellow, { align: 'left', font: `36px ${MONO}` });
+      else txt('✓ 完成：1 个 HTML 文件，1163 行', tx + 40, ty + th - 110, 36, green, { align: 'left', font: `36px ${MONO}` });
+    }
+    if (t > 4.2) txt('手机浏览器打开就能玩', tx + 40, ty + th - 50, 32, grey, { align: 'left', font: `32px ${MONO}` });
+    // phone
+    const px = PHONE.x - 20, py = PHONE.y - 22, pw = PHONE.w + 40, ph = PHONE.h + 44;
+    const pin = back((t - 0.5) / 0.4);
+    c.save(); c.translate(W / 2, py + ph / 2); c.scale(pin, pin); c.translate(-W / 2, -(py + ph / 2));
+    c.save(); c.translate(0, 12); rr(px, py, pw, ph, 56); c.fillStyle = '#000'; c.fill(); c.restore();
+    rr(px, py, pw, ph, 56); c.fillStyle = '#F4F3FA'; c.fill(); c.lineWidth = 7; c.strokeStyle = '#000'; c.stroke();
+    c.fillStyle = '#000'; c.fillRect(PHONE.x, PHONE.y, PHONE.w, PHONE.h);
+    c.restore();
+    // stickers
+    const sticker = (s, x, y, t0, rot, col) => {
+      if (t < t0) return; const k = back((t - t0) / 0.25);
+      c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k);
+      c.font = `48px ${FD}`; const w = c.measureText(s).width + 60;
+      c.save(); c.translate(0, 8); rr(-w / 2, -44, w, 88, 44); c.fillStyle = '#000'; c.fill(); c.restore();
+      rr(-w / 2, -44, w, 88, 44); c.fillStyle = col; c.fill(); c.lineWidth = 6; c.strokeStyle = '#000'; c.stroke();
+      txt(s, 0, 3, 48, ink); c.restore();
+    };
+    sticker('一个文件', 180, 1420, 4.3, -0.12, yellow);
+    sticker('手机直接玩', 905, 1600, 4.7, 0.1, '#A6F5C6');
+  }
+  const N = +Q.get('frames') || 390, tag = Q.get('tag') || 'promo';
+  for (let i = 0; i < N; i++) {
+    draw(i / 60);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    await fetch(`/frame?tag=${tag}&i=${i}`, { method: 'POST', body: blob });
+  }
+  await fetch(`/done?tag=${tag}`, { method: 'POST', body: JSON.stringify({ frames: N, phone: PHONE }) });
+})();
+</script>

@@ -1,0 +1,67 @@
+{
+ "dit": "acestep-v15-xl-sft",
+ "lm": "",
+ "out": "/Users/a1-6/Movies/AIGAME1/music/out1",
+ "jobs": [
+  {
+   "lyrics": "[Instrumental]",
+   "instrumental": true,
+   "timesignature": "4",
+   "duration": 62.0,
+   "thinking": false,
+   "inference_steps": 24,
+   "guidance_scale": 7.0,
+   "shift": 3.0,
+   "bpm": 124,
+   "keyscale": "C major",
+   "caption": "Quirky funny meme background music for a comedy short video: bouncy pizzicato strings, bassoon staccato bass, glockenspiel and playful whistle melody, light snare and claps, mischievous cartoon mood, upbeat and catchy, clean mix",
+   "_config": {
+    "batch_size": 2,
+    "seeds": [
+     31,
+     32
+    ]
+   }
+  },
+  {
+   "lyrics": "[Instrumental]",
+   "instrumental": true,
+   "timesignature": "4",
+   "duration": 62.0,
+   "thinking": false,
+   "inference_steps": 24,
+   "guidance_scale": 7.0,
+   "shift": 3.0,
+   "bpm": 140,
+   "keyscale": "F major",
+   "caption": "Upbeat 8-bit chiptune video game music, catchy square wave lead melody, arpeggiated triangle bass, punchy noise drums, arcade energy, cheerful and silly, loopable",
+   "_config": {
+    "batch_size": 2,
+    "seeds": [
+     41,
+     42
+    ]
+   }
+  },
+  {
+   "lyrics": "[Instrumental]",
+   "instrumental": true,
+   "timesignature": "4",
+   "duration": 62.0,
+   "thinking": false,
+   "inference_steps": 24,
+   "guidance_scale": 7.0,
+   "shift": 3.0,
+   "bpm": 96,
+   "keyscale": "G major",
+   "caption": "Lazy funny lo-fi hip hop beat with a kazoo and ukulele melody, dusty boom bap drums, warm bass, humorous slacker vibe, chill but bouncy, comedic",
+   "_config": {
+    "batch_size": 2,
+    "seeds": [
+     51,
+     52
+    ]
+   }
+  }
+ ]
+}

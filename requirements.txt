@@ -1,0 +1,6 @@
+numpy
+soundfile
+Pillow
+fonttools
+# voice-over only (Apple silicon): mlx-audio, mlx-whisper
+# music only: ACE-Step 1.5 in its own environment (https://github.com/ACE-Step/ACE-Step-1.5)

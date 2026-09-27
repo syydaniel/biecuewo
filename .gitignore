@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+# generated media (the final video is a release asset)
+rec/
+renders/
+captions/
+stems/
+work/
+music/out1/
+vo/final/
+vo/qwen_*/
+covers/cover_v*.jpg
+# logs, local copies and backups
+*.log
+game/standalone.html
+game/index_v1.html
