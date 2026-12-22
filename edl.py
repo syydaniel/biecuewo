@@ -12,7 +12,7 @@ BGM = f'{ROOT}/music/bgm_chiptune_140bpm.flac'   # ACE-Step 1.5 XL-sft, seed 41 
 VER = os.environ.get('VER', 'v3')
 REC_VER = os.environ.get('REC_VER', 'v2')   # recordings are reused across edit versions
 CAPD, STEMD = f'{ROOT}/captions/{VER}', f'{ROOT}/stems/{VER}'
-for d_ in (f'{CAPD}/png', f'{CAPD}/mov', STEMD): os.makedirs(d_, exist_ok=True)
+for d_ in (f'{CAPD}/png', f'{CAPD}/mov', STEMD, f'{ROOT}/work'): os.makedirs(d_, exist_ok=True)
 
 # name, clip, src_in, src_out, timeline start (s)
 SEG = [
@@ -52,6 +52,8 @@ import sys
 sys.path.insert(0, f'{ROOT}/vo')
 from lines import LINES
 TIM = json.load(open(f'{ROOT}/vo/timing.json'))
+missing = [TIM[k]['file'] for k in VO_AT if not os.path.exists(f"{ROOT}/{TIM[k]['file']}")]
+if missing: sys.exit(f'missing voice files: {", ".join(missing)}\nrun these two first: python3 tts/lines_tts.py D_lazy_male && python3 vo/vo_post.py D_lazy_male')
 vo = []
 for k, (seg, off) in VO_AT.items():
     at = start_of[seg] + off
@@ -151,7 +153,7 @@ def loudnorm(src, dst, target):
 
 
 for v in vo:
-    loudnorm(TIM[v['key']]['file'], v['file'], -15)
+    loudnorm(f"{ROOT}/{TIM[v['key']]['file']}", v['file'], -15)
 
 sfx = []
 for s in segs:

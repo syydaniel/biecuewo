@@ -58,7 +58,7 @@
    }
   ],
   "dur": 1.992,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/hook1.wav"
+  "file": "vo/final/hook1.wav"
  },
  "hook2": {
   "chars": [
@@ -89,7 +89,7 @@
    }
   ],
   "dur": 0.915,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/hook2.wav"
+  "file": "vo/final/hook2.wav"
  },
  "intro": {
   "chars": [
@@ -185,7 +185,7 @@
    }
   ],
   "dur": 2.773,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/intro.wav"
+  "file": "vo/final/intro.wav"
  },
  "rule": {
   "chars": [
@@ -366,7 +366,7 @@
    }
   ],
   "dur": 7.532,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/rule.wav"
+  "file": "vo/final/rule.wav"
  },
  "voice": {
   "chars": [
@@ -482,7 +482,7 @@
    }
   ],
   "dur": 4.381,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/voice.wav"
+  "file": "vo/final/voice.wav"
  },
  "good": {
   "chars": [
@@ -538,7 +538,7 @@
    }
   ],
   "dur": 1.798,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/good.wav"
+  "file": "vo/final/good.wav"
  },
  "plane": {
   "chars": [
@@ -609,7 +609,7 @@
    }
   ],
   "dur": 3.058,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/plane.wav"
+  "file": "vo/final/plane.wav"
  },
  "hr": {
   "chars": [
@@ -675,7 +675,7 @@
    }
   ],
   "dur": 2.521,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/hr.wav"
+  "file": "vo/final/hr.wav"
  },
  "final": {
   "chars": [
@@ -766,7 +766,7 @@
    }
   ],
   "dur": 3.576,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/final.wav"
+  "file": "vo/final/final.wav"
  },
  "make": {
   "chars": [
@@ -922,7 +922,7 @@
    }
   ],
   "dur": 5.118,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/make.wav"
+  "file": "vo/final/make.wav"
  },
  "cta": {
   "chars": [
@@ -1018,6 +1018,6 @@
    }
   ],
   "dur": 3.04,
-  "file": "/Users/a1-6/Movies/AIGAME1/vo/final/cta.wav"
+  "file": "vo/final/cta.wav"
  }
 }

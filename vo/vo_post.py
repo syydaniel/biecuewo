@@ -39,7 +39,7 @@ for k, c in choice.items():
             elif lo is not None: tt[i] = (tt[lo][1], tt[lo][1] + 0.1)
             elif hi is not None: tt[i] = (max(0, tt[hi][0] - 0.1), tt[hi][0])
             else: tt[i] = (0.0, 0.1)
-    timing[k] = dict(chars=[dict(c=ch, t=round(a, 3), e=round(b, 3)) for ch, (a, b) in zip(orig, tt)], dur=round(dur, 3), file=out)
+    timing[k] = dict(chars=[dict(c=ch, t=round(a, 3), e=round(b, 3)) for ch, (a, b) in zip(orig, tt)], dur=round(dur, 3), file=f'vo/final/{k}.wav')
     print(k, round(dur, 2), r['text'].strip(), flush=True)
 json.dump(timing, open(f'{R}/timing.json', 'w'), ensure_ascii=False, indent=1)
 print('timing written')

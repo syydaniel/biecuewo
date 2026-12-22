@@ -1,45 +1,49 @@
-# 别Cue我 · Don't @ Me
+# 别Cue我
 
-**English** | [中文](README.zh-CN.md)
+<!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/biecuewo-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/biecuewo-light.svg" width="100%" alt="别Cue我：国庆假期，谁的消息都不回"></picture>
+<!-- /series:head -->
 
-A swipe-to-survive mobile web game about China's seven-day National Day holiday, plus the 50-second vertical video made to show it on Douyin. You are lying in bed on the first morning of the holiday. Messages from your boss, relatives, mum, coworkers and the family group chat fly at you from every side. Swipe through a bubble to leave it on read (已读不回). Every message that reaches you costs holiday balance (假期余额). The whole game is one HTML file.
+[English](README.en.md)
 
-<p align="center"><img src="docs/poster.jpg" width="360" alt="Cover: chat bubbles swarm a sleeper in bed under the title 别Cue我"></p>
+一个手机小游戏。国庆第一天你还躺在床上，老板、老妈和家族群的消息就从四面八方飞过来了。手指一划，就是已读不回；让消息砸中，就扣「假期余额」。
 
-**Play:** open [`dist/别Cue我.html`](dist/别Cue我.html) in a phone browser (download it, or take `biecuewo.html` from the [latest release](../../releases/latest)). It works offline: the font is embedded and nothing is loaded from the network.
+![三杀、消息围攻、家族群的早上好、划掉工资、飞行模式、10 月 8 日](docs/keyframes.jpg)
 
-**Watch:** `biecuewo-douyin-9x16.mp4` in the [latest release](../../releases/latest) (1080×1920, 60 fps, 49.6 s, Chinese voice-over and captions).
+用手机浏览器打开就能玩，整个游戏只有一个网页文件，断网也行。在[这里下载 `biecuewo.html`](../../releases/latest)，同一页还有一条 50 秒的宣传短片。
 
-![Six frames from the video: a triple kill, message swarms, the family-group 早上好 images, a cut salary, airplane mode, the 8 October calendar](docs/keyframes.jpg)
+## 玩的时候留意
 
-## How to play
+- 老板那句「在吗」，划开会裂成三个「？」。
+- 60 秒的语音要划三刀，一刀 20 秒。
+- 外卖、奶茶、猫和工资别划，等它们飞到你身边能回血。手快划掉了，扣 10% 的假期余额。
+- 一笔划中好几条有双杀、三杀，最多五杀。每划掉 16 条能开一次飞行模式，一键清屏。
+- 第六天 HR 会带着调休通知来，五刀才能驳回。
 
-- Swipe across message bubbles to leave them on read. Several in one stroke score a double, triple, up to a five kill (双杀, 三杀 … 五杀).
-- The boss's 「在吗」 ("you there?") splits into three 「？」 when you cut it.
-- A 60-second voice message takes three cuts, 20 seconds each.
-- Do not cut food deliveries, bubble tea, the cat or your salary. Let them reach you to win back balance; cutting one costs 10%.
-- Every 16 cuts charge airplane mode. Tap ✈️ to clear the screen.
-- On day 6, HR arrives with a 调休 notice (a make-up working Saturday) that takes five cuts to reject.
-- Survive all seven days and the last boss appears: the calendar page for 8 October, the first day back at work. It cannot be cut.
-- Your best run and sound setting are kept in the browser.
+撑过七天，最后飞出来的是 10 月 8 日的日历。这一张怎么划都划不掉。
 
-## How it was made
+## 怎么做的
 
-| Part | Tool | What happens |
-|---|---|---|
-| Game | Claude Code | [`game/index.html`](game/index.html): Canvas 2D, pointer events, sound effects synthesized with WebAudio, a font subset embedded as a data URI. Difficulty was tuned with simulated players at three reaction speeds until a slow player usually falls on day 5 to 7 and a quick one wins. |
-| Gameplay footage | Headless Chrome | [`rec.py`](rec.py) opens the game with `?rec=<scenario>`. The game advances its own clock one frame at a time, scripted swipes from [`game/rec_scenarios.js`](game/rec_scenarios.js) play out, and each frame is posted to [`rec_server.py`](rec_server.py), which pipes it into ffmpeg. Sound effects are rendered offline with the same WebAudio recipes, so picture and sound line up to the frame. |
-| Voice-over | Qwen3-TTS (mlx-audio) | [`tts/design.py`](tts/design.py) designs the narrator from a text description, [`tts/lines_tts.py`](tts/lines_tts.py) clones it for every line (three takes, Whisper keeps the most accurate), [`vo/vo_post.py`](vo/vo_post.py) adds EQ and compression and times each character for the captions. |
-| Music | ACE-Step 1.5 | 8-bit chiptune at 140 BPM from [`music/jobs1.json`](music/jobs1.json); the chosen take is `music/bgm_chiptune_140bpm.flac`. |
-| Edit | DaVinci Resolve 21 through its MCP server | [`edl.py`](edl.py) writes the edit plan (segments, voice-over placement, captions as alpha ProRes clips, music ducked under the voice), [`build_resolve.py`](build_resolve.py) assembles and renders the timeline in Resolve, [`master.py`](master.py) normalizes loudness to -14 LUFS. |
+游戏是跟 Claude Code 聊出来的，画面用 Canvas 画，音效也是代码合成的，都在 [`game/index.html`](game/index.html) 里。难度是靠三个假人试出来的，它们反应有快有慢，替我反复地玩：手慢的一般倒在第五到第七天，手快的能通关。
 
-## Build it yourself
+那条短片也没有拿手机录屏。[`rec.py`](rec.py) 让游戏按帧往前走，划屏的动作事先写好，每帧截一张图，所以重录多少遍都一样。旁白是 Qwen3-TTS 念的，每句念三遍挑最准的，配乐是 ACE-Step 做的 8-bit 小曲，最后用脚本在达芬奇里拼起来。
 
-You need macOS, Python 3 with [`requirements.txt`](requirements.txt), ffmpeg and Google Chrome. The voice-over needs an Apple-silicon Mac with mlx-audio and mlx-whisper, the music needs ACE-Step 1.5, and the edit needs DaVinci Resolve Studio 21.
+用脚本控制达芬奇有个坑：字幕图片的文件名带编号，它会当成一段连续的动画导进去。后来字幕全改成了透明视频，文件名里也不带数字了。别的坑在 [`NOTES.md`](NOTES.md)。
+
+## 想自己跑一遍
+
+只改游戏的话，改完 `game/index.html` 跑这一句，成品在 `dist/`：
 
 ```bash
-python3 build_game.py          # re-embed the font subset, write dist/别Cue我.html
-python3 rec_server.py 7811     # keep running in a second terminal
+python3 build_game.py
+```
+
+整条短片重做一遍要的东西多一些：Mac、ffmpeg、Google Chrome 和 [`requirements.txt`](requirements.txt) 里的包，配音要 Apple 芯片和 mlx-audio、mlx-whisper，配乐要 ACE-Step 1.5，剪辑要 DaVinci Resolve Studio 21。
+
+```bash
+python3 tts/lines_tts.py D_lazy_male   # 配音
+python3 vo/vo_post.py D_lazy_male      # 处理声音，算出每个字的时间
+python3 rec_server.py 7811     # 另开一个终端，一直开着
 python3 rec.py hook:4.7:3:hook_v3 title:6:7:title_v3 play:12:11:play_v3 voice:5.6:7:voice_v3 \
   good:4.6:7:good_v3 plane:3.6:7:plane_v3 hr:4.8:7:hr_v3 final:11.5:7:final_v3 fail:5:7:fail_v3 promo:6.67:0:promo_v3
 VER=v4 REC_VER=v3 python3 edl.py
@@ -48,21 +52,8 @@ OUTNAME=BIECUEWO_v4 python3 build_resolve.py render
 python3 master.py renders/BIECUEWO_v4.mp4 renders/final.mp4
 ```
 
-The recordings are seeded, so they come out the same every run. [`NOTES.md`](NOTES.md) lists the Resolve pitfalls hit along the way (numbered PNG stills import as image sequences, stills import as one-frame clips, and more).
+`rec.py` 后面那一串，每一项是「片段名:秒数:随机种子:存成什么名字」。录屏和剪辑的版本号分开记，因为我改剪辑的时候不一定重录，所以是 `VER=v4` 配 `REC_VER=v3`。
 
-## Files
+## 许可
 
-| Path | Contents |
-|---|---|
-| `game/index.html` | The game (used for the online preview) |
-| `dist/别Cue我.html` | Standalone build with viewport and notch handling, ready to host anywhere |
-| `game/rec_scenarios.js`, `game/promo.html` | Scripted clips for the video and the "how it was made" card |
-| `rec.py`, `rec_server.py` | Frame-exact headless recording |
-| `tts/`, `vo/` | Narrator design, per-line synthesis, timing |
-| `music/` | ACE-Step job file and the chosen soundtrack |
-| `edl.py`, `build_resolve.py`, `resolve_mcp.py`, `master.py` | Edit plan, Resolve assembly, loudness mastering |
-| `copy/` | Douyin post text in Chinese, with a compliance checklist and notes on hosting the game so it opens in mainland China |
-
-## License
-
-Code is under the [MIT License](LICENSE). The game embeds a subset of the ZCOOL KuaiLe font, which is under the SIL Open Font License 1.1 ([`game/OFL.txt`](game/OFL.txt)). The voice-over and the music are AI-generated.
+代码是 [MIT](LICENSE)。字体是站酷快乐体，用的 [SIL OFL 1.1](game/OFL.txt)。短片里的配音和配乐是 AI 生成的。
